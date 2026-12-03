@@ -8,7 +8,7 @@ name: apps-panel-realtime
 
 image:
   repository: harbor.fayevr.dev/fleet/apps-panel-realtime
-  tag: "0.19.353"
+  tag: "0.19.354"
   pullPolicy: Always
 
 # Same env as the backend: DATABASE_URL, BETTER_AUTH_SECRET (console tokens),
