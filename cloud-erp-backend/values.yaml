@@ -18,6 +18,8 @@ ingress:
   annotations:
     # HTTP-01: uhr.works is not on Cloudflare, so the DNS-01 issuer cannot answer for it.
     cert-manager.io/cluster-issuer: "letsencrypt-prod-http01"
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
   # api-erp.headpat.dev keeps answering: bearer-key and webhook callers carry no cookie,
   # so the cookie domain does not matter to them.
   hosts:
