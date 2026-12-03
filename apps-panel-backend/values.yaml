@@ -4,7 +4,7 @@ name: apps-panel-backend
 
 image:
   repository: harbor.fayevr.dev/fleet/apps-panel-backend
-  tag: "0.19.350"
+  tag: "0.19.351"
   pullPolicy: Always
 
 service:
@@ -20,10 +20,10 @@ ingress:
     # also answered on the 250 tenant tcp-* ports, none of which have TLS.
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
-    # P-256 is ~RSA-3072 strength with far cheaper handshakes and a smaller
-    # cert, unlike RSA-4096 which only buys handshake cost.
+    # P-384: the strongest key Let's Encrypt signs for. It issues no
+    # post-quantum (ML-DSA) certificates yet.
     cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "256"
+    cert-manager.io/private-key-size: "384"
     cert-manager.io/private-key-rotation-policy: Always
   hosts:
     - host: api.headpat.space
