@@ -39,10 +39,7 @@ ingress:
 # Old hostnames, answered with a permanent redirect to `to` with the path kept. A served
 # frontend there would call api.uhr.works cross-site, and the strict session cookies
 # would not travel.
-redirectHosts:
-  - host: erp.headpat.dev
-    to: erp.uhr.works
-    secretName: cloud-erp-frontend-tls
+redirectHosts: []
 
 # ESO pulls runtime env (any Sentry / branding vars) from the configured
 # store. Most frontend env is baked at build time via VITE_*, but a few

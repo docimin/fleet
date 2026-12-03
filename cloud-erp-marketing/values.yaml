@@ -36,9 +36,6 @@ redirectHosts:
   - host: www.uhr.works
     to: uhr.works
     secretName: cloud-erp-marketing-www-tls
-  - host: erpmarketing.headpat.dev
-    to: uhr.works
-    secretName: cloud-erp-marketing-tls
 
 # Marketing needs no runtime secrets (only PORT). Disabled — and the
 # vault-cloud-erp store is not currently healthy. Re-enable if marketing
