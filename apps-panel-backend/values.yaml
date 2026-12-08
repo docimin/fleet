@@ -4,7 +4,7 @@ name: apps-panel-backend
 
 image:
   repository: harbor.fayevr.dev/fleet/apps-panel-backend
-  tag: "0.19.367"
+  tag: "0.19.368"
   pullPolicy: Always
 
 service:
@@ -42,6 +42,8 @@ ingress:
           pathType: Prefix
         - path: "/openapi.json"
           pathType: Prefix
+        - path: "/.well-known/security.txt"
+          pathType: Exact
     # Game HTTPS addresses (GAME_HTTPS_DOMAIN): every path belongs to the game
     # server the subdomain names, so the whole host goes to the backend.
     - host: "*.amongus.headpat.games"
