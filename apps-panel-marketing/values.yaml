@@ -4,7 +4,7 @@ name: apps-panel-marketing
 
 image:
   repository: harbor.fayevr.dev/fleet/apps-panel-marketing
-  tag: "0.5.23"
+  tag: "0.5.24"
   pullPolicy: Always
 
 service:
