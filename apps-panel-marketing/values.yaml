@@ -154,3 +154,13 @@ tolerations:
     operator: Exists
     effect: NoExecute
     tolerationSeconds: 60
+
+# hpat.email is the domain of the mail servers' hostnames (mx1-3.hpat.email).
+# Receivers such as T-Online want a website with contact details there, so it
+# sends visitors to the imprint.
+mailDomainSite:
+  enabled: true
+  hosts:
+    - hpat.email
+    - www.hpat.email
+  redirectTo: https://headpat.space/imprint
