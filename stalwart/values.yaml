@@ -52,7 +52,7 @@ database:
   size: 20Gi
   storageClass: ceph-rbd-kubernetes
   backup:
-    destinationPath: s3://k8s-apps/cnpg/stalwart/stalwart-db/
+    destinationPath: s3://platform-backup-stalwart-db/cnpg/stalwart/stalwart-db/
     endpointURL: https://s3.headpat.space
     retentionPolicy: 30d
     # 6-field cron, seconds first.
@@ -70,7 +70,7 @@ externalSecret:
     name: vault
     kind: ClusterSecretStore
   envKey: stalwart/env
-  s3Key: stalwart/s3-backup-credentials
+  s3Key: stalwart/platform-backup-stalwart-db
   harborPullKey: stalwart/harbor-pull
   keepKey: stalwart/keep
   refreshInterval: 1h

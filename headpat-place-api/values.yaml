@@ -30,9 +30,9 @@ postgres:
   # archiving plus a base backup, a lost PVC is unrecoverable.
   backup:
     enabled: true
-    bucket: k8s-apps
+    bucket: platform-backup-headpat-place-db
     endpointURL: https://s3.headpat.space
-    vaultKey: apps-panel/s3-backup-credentials
+    vaultKey: apps-panel/platform-backup-headpat-place-db
     secretStore: vault-apps-panel
     retention: 30d
     schedule: "0 45 3 * * *"
