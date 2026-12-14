@@ -41,6 +41,8 @@ metadata:
     cert-manager.io/private-key-algorithm: ECDSA
     cert-manager.io/private-key-size: "384"
     cert-manager.io/private-key-rotation-policy: Always
+    # Traefik ranks by rule length, which puts Path(`/`) below PathPrefix(`/`).
+    traefik.ingress.kubernetes.io/router.priority: "1000"
     traefik.ingress.kubernetes.io/router.middlewares: {{ printf "%s-%s-redirect-https@kubernetescrd,%s-%s-mail-domain-headers@kubernetescrd,%s-%s-mail-domain-page@kubernetescrd" $.Release.Namespace $.Values.name $.Release.Namespace $.Values.name $.Release.Namespace $.Values.name }}
 spec:
   ingressClassName: {{ $.Values.ingress.className }}
