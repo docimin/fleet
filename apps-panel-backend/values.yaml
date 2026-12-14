@@ -88,6 +88,9 @@ env:
   GAME_HTTPS_DOMAIN: "amongus.headpat.games"
   # The panel's GA4 stream; purchases go there with GA_API_SECRET from Vault.
   GA_MEASUREMENT_ID: "G-HD0WD0CZKJ"
+  # Apps are metered on all traffic of their pods, over the billing period. Same
+  # value on the backend and the worker.
+  APP_BANDWIDTH_POD_METERING: "1"
 
 # Shared sliding-window counters for the rate limiter, so two replicas don't
 # each allow the full limit. Off = per-replica in-memory counting.
