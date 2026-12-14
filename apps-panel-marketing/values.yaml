@@ -4,7 +4,7 @@ name: apps-panel-marketing
 
 image:
   repository: harbor.fayevr.dev/fleet/apps-panel-marketing
-  tag: "0.5.25"
+  tag: "0.5.26"
   pullPolicy: Always
 
 service:
@@ -156,11 +156,12 @@ tolerations:
     tolerationSeconds: 60
 
 # hpat.email is the domain of the mail servers' hostnames (mx1-3.hpat.email).
-# Receivers such as T-Online want a website with contact details there, so it
-# sends visitors to the imprint.
+# Receivers such as T-Online want a website with contact details there. "/" on
+# the first host shows the page below (marketing/public), everything else goes
+# to "/".
 mailDomainSite:
   enabled: true
   hosts:
     - hpat.email
     - www.hpat.email
-  redirectTo: https://headpat.space/imprint
+  page: /mail-domain.html
