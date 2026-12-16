@@ -35,3 +35,8 @@ ingress:
       cert-manager.io/private-key-size: "384"
     tls:
       enabled: true
+
+# Functions and Sites are unused. Their executor runs Docker-in-Docker as a
+# privileged pod, which is root on a node shared with customer apps.
+compute:
+  enabled: false
