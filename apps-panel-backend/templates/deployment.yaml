@@ -54,7 +54,10 @@ spec:
               value: {{ .Values.service.targetPort | quote }}
             {{- if .Values.rateLimitStore.enabled }}
             - name: RATE_LIMIT_REDIS_URL
-              value: redis://{{ .Values.name }}-valkey:6379
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.name }}-valkey-auth
+                  key: url
             {{- end }}
             {{- range $k, $v := .Values.env }}
             - name: {{ $k }}

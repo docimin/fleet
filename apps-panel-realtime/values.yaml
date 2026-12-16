@@ -30,8 +30,6 @@ secrets:
 
 env:
   LOG_LEVEL: "info"
-  # The backend's counters, so a console flood is limited across both services.
-  RATE_LIMIT_REDIS_URL: "redis://apps-panel-backend-valkey:6379"
 
 # The backend chart's SA: the app console execs into pods on the panel's own
 # cluster with in-cluster credentials.

@@ -27,6 +27,15 @@ spec:
       containers:
         - name: valkey
           image: {{ .Values.rateLimitStore.image }}
+          # Any pod that reaches it could otherwise empty the counters or fill
+          # them for chosen users. Secret from apps-panel
+          # infra/panel-namespace/valkey-auth.yaml.
+          env:
+            - name: VALKEY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.name }}-valkey-auth
+                  key: password
           args:
             - --save
             - ""
@@ -36,6 +45,8 @@ spec:
             - {{ .Values.rateLimitStore.maxMemory | quote }}
             - --maxmemory-policy
             - allkeys-lru
+            - --requirepass
+            - $(VALKEY_PASSWORD)
           ports:
             - containerPort: 6379
           securityContext:
