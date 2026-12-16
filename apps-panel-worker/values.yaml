@@ -51,6 +51,9 @@ env:
   # Apps are metered on all traffic of their pods, over the billing period. Same
   # value on the backend and the worker.
   APP_BANDWIDTH_POD_METERING: "1"
+  # The control-plane nodes: tenant database operators may reach the API server
+  # there and nowhere else on 6443. Same value on the backend and the worker.
+  KUBERNETES_APISERVER_CIDRS: "10.0.10.3/32,10.0.10.4/32,10.0.10.5/32"
 
 # Reuse the SA created by the apps-panel-backend chart in the same namespace.
 # That SA has the narrow apps-panel-cluster + apps-panel-tenant bindings the
