@@ -9,6 +9,9 @@ on:
         type: string
         default: all
 
+permissions:
+  contents: read
+
 jobs:
   resolve:
     name: Resolve chart list
@@ -16,19 +19,24 @@ jobs:
     outputs:
       charts: ${{ steps.list.outputs.charts }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      # The input reaches the shell through env only, and has to name one of
+      # the chart directories.
       - name: Build chart matrix
         id: list
+        env:
+          CHART: ${{ inputs.chart }}
         run: |
-          if [ "${{ inputs.chart }}" = "all" ]; then
-            charts=$(find . -mindepth 2 -maxdepth 2 -name 'Chart.yaml' -exec dirname {} \; | sed 's|^\./||' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          set -euo pipefail
+          all=$(find . -mindepth 2 -maxdepth 2 -name 'Chart.yaml' -exec dirname {} \; | sed 's|^\./||' | sort)
+          if [ "$CHART" = "all" ]; then
+            charts=$(printf '%s\n' "$all" | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          elif printf '%s\n' "$all" | grep -Fxq -- "$CHART"; then
+            charts=$(jq -n -c --arg c "$CHART" '[$c]')
           else
-            if [ ! -f "${{ inputs.chart }}/Chart.yaml" ]; then
-              echo "::error::No chart found at ${{ inputs.chart }}/Chart.yaml"
-              exit 1
-            fi
-            charts=$(jq -n -c --arg c "${{ inputs.chart }}" '[$c]')
+            echo "::error::No chart directory is called $CHART"
+            exit 1
           fi
           echo "charts=$charts" >> "$GITHUB_OUTPUT"
           echo "::notice::Charts to publish: $charts"
@@ -41,18 +49,19 @@ jobs:
       fail-fast: false
       matrix:
         chart: ${{ fromJSON(needs.resolve.outputs.charts) }}
+    env:
+      CHART: ${{ matrix.chart }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
         with:
-          version: latest
+          version: v4.3.3
 
       - name: Update dependencies
-        working-directory: ${{ matrix.chart }}
-        run: helm dependency update
+        run: helm dependency update "$CHART"
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: harbor.fayevr.dev
           username: ${{ secrets.HARBOR_USERNAME }}
@@ -61,8 +70,8 @@ jobs:
       - name: Package & push
         run: |
           set -euo pipefail
-          helm package "${{ matrix.chart }}" --destination .
-          for tgz in "${{ matrix.chart }}"-*.tgz; do
+          helm package "$CHART" --destination .
+          for tgz in "$CHART"-*.tgz; do
             echo "Pushing $tgz"
             helm push "$tgz" oci://harbor.fayevr.dev/helm
           done
